@@ -1,0 +1,50 @@
+// Set constant config here
+
+import 'package:flutter/material.dart';
+
+class Config{
+  static MediaQueryData? mediaQueryData;
+  static double? screenWidth;
+  static double? screenHeight;
+
+  // width and height initialization
+  
+  static void init(BuildContext context){
+    mediaQueryData = MediaQuery.of(context);
+    screenWidth = mediaQueryData!.size.width;
+    screenHeight = mediaQueryData!.size.height;
+  }
+
+  static get widthSize{
+    return screenWidth;
+  }
+
+  static get heightSize{
+    return screenHeight;
+  }
+
+  // define spacing height
+  static const spaceSmall = SizedBox(height: 12,);
+  static final spaceMedium = SizedBox(height: screenHeight! * .05,);
+  static final spaceBig = SizedBox(height: screenHeight! * .08,);
+
+  // textform field border
+  static const outlinedBorder = OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(8))
+  );
+
+  static const focusBorder = OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(8)),
+    borderSide: BorderSide(color: Colors.greenAccent)
+  );
+
+  static const errorBorder = OutlineInputBorder(
+    borderRadius: BorderRadius.all(Radius.circular(8)),
+    borderSide: BorderSide(color: Colors.red)
+  );
+
+  static const primaryColor = Color(0xFF0F172A);
+  static const secondaryColor = Color(0xFF0E9461);
+
+
+}
